@@ -17,6 +17,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-12 | Record architecture, framework and done criteria in CLAUDE.md | `006599b` |
 | 2026-12-12 | Add context files (CLAUDE.md, CODING_STYLE.md, TASK_MANAGER.md, INDEX.md) | `620bb89` |
 | 2026-06-13 | Finish tokenization module: BPE tokenizer in `src/`, smoke test, trained merges | `1c97e23` |
 | 2026-06-12 | Add training corpus and empty tokenization notebook               | `d653029` |
@@ -38,6 +39,5 @@ Ordered by priority. Each item is meant to be one commit.
 7. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
 8. `style`: run `ruff format` on existing code and add type hints.
 9. `feat`: encode the corpus once into token IDs with a train/val split, saved to `artifacts/`.
-10. Settle the open questions in `CLAUDE.md` ("To fill together"): architecture, framework,
-    hardware, definition of done.
-11. `feat`: bigram baseline model.
+10. Decide training hardware (last open question in `CLAUDE.md`, "To fill together").
+11. `feat`: bigram baseline model in PyTorch.
