@@ -14,12 +14,10 @@ each is for and when it changed. Updated at the end of every session.
 
 ## Last session
 
-**2026-12-12:** Reviewed the project state (tokenizer done, no model yet). Agreed on coding
-style (type hints, `logging`, pytest, ruff, Conventional Commits, `pyproject.toml`). Created
-the four context files. Settled project decisions in `CLAUDE.md`: decoder-only transformer,
-hand-written in PyTorch, done = Friends-like scenes beating the bigram baseline. Training
-hardware is still open. Agreed on one PR per milestone, merged with a merge commit; opened
-PR #1 to put the context files on `master`. Next step: top of "Next" in `TASK_MANAGER.md`.
+**2026-12-12 (session 2):** PR #1 merged. Finished Milestone 1 (repo setup): `.gitignore`,
+`pyproject.toml`, ruff formatting of existing code (moved here from task 9 so CI starts
+green), 21 pytest tests plus strict xfails for the bugs in tasks 5 and 7, a CI workflow and
+cleared notebook outputs. Opened PR #2. Next: Milestone 2, starting at the top of "Next".
 
 ## Maintaining this file
 

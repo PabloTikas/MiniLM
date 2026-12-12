@@ -19,6 +19,12 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-12 | Clear notebook outputs | `7471a87` |
+| 2026-12-12 | Add CI workflow running ruff and pytest on Python 3.11 and 3.13 | `a1e2239` |
+| 2026-12-12 | Replace tokenizer print script with pytest tests (incl. strict xfails for tasks 5, 7) | `ba65518` |
+| 2026-12-12 | Apply ruff format and fix long lines in existing code (was part of task 9) | `4c34169` |
+| 2026-12-12 | Add `pyproject.toml` with dependencies and ruff + pytest config | `594ed35` |
+| 2026-12-12 | Add `.gitignore` and untrack compiled Python files | `8d93d59` |
 | 2026-12-12 | Add pull request policy and group Next into milestones | `95d11cd` |
 | 2026-12-12 | Record architecture, framework and done criteria in CLAUDE.md | `006599b` |
 | 2026-12-12 | Add context files (CLAUDE.md, CODING_STYLE.md, TASK_MANAGER.md, INDEX.md) | `620bb89` |
@@ -30,27 +36,25 @@ Newest first.
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
 
-### Milestone 0: context files (PR #1, open)
+### Milestone 1: repo setup (PR #2, open)
 
-Already done, see "Done". Merging it puts the context files on `master`.
-
-### Milestone 1: repo setup
-
-1. `chore`: add `.gitignore` (`__pycache__/`, `.ipynb_checkpoints/`, venvs) and untrack the
-   committed `.pyc` files.
-2. `chore`: add `pyproject.toml` with dependencies (`regex`, `tqdm`) and ruff + pytest config.
-3. `test`: replace the print script with pytest tests that assert, use `tmp_path`, and never
-   overwrite `artifacts/merge_dict.json`.
-4. `ci`: GitHub Actions workflow running `ruff` and `pytest` on every PR.
+All done, see "Done". Merging it puts setup, tests and CI on `master`.
 
 ### Milestone 2: tokenizer fixes
+
+Task numbers are kept stable: the xfail tests in `tests/test_tokenizer.py` refer to them.
+Task 7 matters more than its position suggests: any corpus can stop training early, and the
+tokenizer then can't reload its own saved merges.
 
 5. `fix`: handle empty text in `Tokenizer.encode` (currently raises `ZeroDivisionError`).
 6. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
 7. `fix`: make `train` return the merge dict on every path, and allow loading a merge dict
    with fewer merges than `n_vocab - 256` (training can stop early).
 8. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
-9. `style`: run `ruff format` on existing code and add type hints.
+9. `style`: add type hints and Google-style docstrings to `src/tokenizer.py` (the `ruff format`
+   part moved to Milestone 1 so CI was green from the start). Also move the trailing comment
+   off the wrapped `num_merges = (...)` line in `train`, and turn the comment above
+   `__init__` into its docstring.
 
 ### Milestone 3: encoded dataset
 
