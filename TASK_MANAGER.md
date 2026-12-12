@@ -19,6 +19,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-12 | Add pull request policy and group Next into milestones | `95d11cd` |
 | 2026-12-12 | Record architecture, framework and done criteria in CLAUDE.md | `006599b` |
 | 2026-12-12 | Add context files (CLAUDE.md, CODING_STYLE.md, TASK_MANAGER.md, INDEX.md) | `620bb89` |
 | 2026-06-13 | Finish tokenization module: BPE tokenizer in `src/`, smoke test, trained merges | `1c97e23` |
@@ -29,7 +30,7 @@ Newest first.
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
 
-### Milestone 0: context files (PR open)
+### Milestone 0: context files (PR #1, open)
 
 Already done, see "Done". Merging it puts the context files on `master`.
 

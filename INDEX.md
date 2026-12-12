@@ -18,7 +18,8 @@ each is for and when it changed. Updated at the end of every session.
 style (type hints, `logging`, pytest, ruff, Conventional Commits, `pyproject.toml`). Created
 the four context files. Settled project decisions in `CLAUDE.md`: decoder-only transformer,
 hand-written in PyTorch, done = Friends-like scenes beating the bigram baseline. Training
-hardware is still open. Next step: top of "Next" in `TASK_MANAGER.md`.
+hardware is still open. Agreed on one PR per milestone, merged with a merge commit; opened
+PR #1 to put the context files on `master`. Next step: top of "Next" in `TASK_MANAGER.md`.
 
 ## Maintaining this file
 
