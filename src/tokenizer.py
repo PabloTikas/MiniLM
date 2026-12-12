@@ -1,16 +1,14 @@
-from collections import Counter
-from tqdm import tqdm
-import time
-import regex as re
 import json
+import time
+from collections import Counter
 
+import regex as re
+from tqdm import tqdm
 
 # Regex used to split text into chunks (contractions, words, numbers, punctuation,
 # whitespace) before BPE. Merges never cross chunk boundaries. Inspired by OpenAI's
 # tokenizer. Shared by train and encode so both split the text identically.
-PATTERN = re.compile(
-    r"'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+"
-)
+PATTERN = re.compile(r"'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+")
 
 
 # Helper functions
@@ -30,59 +28,70 @@ def count_pairs_freq(ids, pairs=None):
         pairs[(a, b)] += 1
     return pairs
 
+
 def merge_pair(ids, pair_to_merge, new_id):
     """Merge all occurrences of a specific pair in the sequence into a new ID.
     Args:
         ids (Sequence[int]): Sequence of integer token ids.
         pair_to_merge (Tuple[int, int]): The pair of IDs to merge (id1, id2).
         new_id (int): The new ID to replace the merged pair."""
-    
+
     new_ids = []
     i = 0
     while i < len(ids):
-        if i < len(ids) - 1 and (ids[i], ids[i + 1]) == pair_to_merge: # If we are not at the last token and the current pair is the one to be merged, we merge it.
-            new_ids.append(new_id) # Merge pair into new_id
-            i += 2 # Skip pair
+        # If we are not at the last token and the current pair is the one to be merged, we merge it.
+        if i < len(ids) - 1 and (ids[i], ids[i + 1]) == pair_to_merge:
+            new_ids.append(new_id)  # Merge pair into new_id
+            i += 2  # Skip pair
         else:
-            new_ids.append(ids[i]) # If it's not the pair to be merged, we skip to the next pair.
+            new_ids.append(ids[i])  # If it's not the pair to be merged, we skip to the next pair.
             i += 1
     return new_ids
 
-def get_tokens_mapping(merge_dict):
-        """
-        Builds a dictionary mapping token IDs to their corresponding string representations.
 
-        Returns:
-            tokens_mapping (dict): Dictionary mapping token IDs to strings.
-        """
-        vocab = {idx: bytes([idx]) for idx in range(256)} # Initial vocab maps byte values to bytes
-        for (p0,p1), new_id in merge_dict.items():
-            vocab[new_id] = vocab[p0] + vocab[p1] # Build the new token by concatenating the merged pair
-        
-        tokens_mapping = {id: vocab[id].decode('utf-8', errors='replace') for id in vocab} # Decode bytes to string
-        
-        return tokens_mapping
-    
+def get_tokens_mapping(merge_dict):
+    """
+    Builds a dictionary mapping token IDs to their corresponding string representations.
+
+    Returns:
+        tokens_mapping (dict): Dictionary mapping token IDs to strings.
+    """
+    vocab = {idx: bytes([idx]) for idx in range(256)}  # Initial vocab maps byte values to bytes
+    for (p0, p1), new_id in merge_dict.items():
+        # Build the new token by concatenating the merged pair
+        vocab[new_id] = vocab[p0] + vocab[p1]
+
+    # Decode bytes to string
+    tokens_mapping = {id: vocab[id].decode("utf-8", errors="replace") for id in vocab}
+
+    return tokens_mapping
+
 
 class Tokenizer:
-    def __init__(self, n_vocab=10000, merge_dict_path=None): # Allows to load a pre-trained tokenizer by passing a path to a merge dictionary file.
+    # Allows to load a pre-trained tokenizer by passing a path to a merge dictionary file.
+    def __init__(self, n_vocab=10000, merge_dict_path=None):
         if n_vocab < 256:
-            raise ValueError("The vocabulary size must be at least 256 to accommodate all possible byte values in UTF-8 encoding.")
+            raise ValueError(
+                "The vocabulary size must be at least 256 to accommodate all possible byte values "
+                "in UTF-8 encoding."
+            )
         self.n_vocab = n_vocab
         self.merge_dict = {}
         if merge_dict_path:
-            with open(merge_dict_path, 'r', encoding='utf-8') as f:
+            with open(merge_dict_path, encoding="utf-8") as f:
                 raw = json.load(f)
             # JSON keys are strings ("p0,p1"); restore them to the (p0, p1) int
             # tuples that encode/decode expect. Dict order is preserved, which
             # keeps merges in the order they were learned.
             self.merge_dict = {
-                tuple(int(x) for x in key.split(',')): new_id
-                for key, new_id in raw.items()
+                tuple(int(x) for x in key.split(",")): new_id for key, new_id in raw.items()
             }
 
             if len(self.merge_dict) != self.n_vocab - 256:
-                raise ValueError(f"Loaded merge dictionary has {len(self.merge_dict)} merges, but n_vocab={self.n_vocab} implies {self.n_vocab - 256} merges.")
+                raise ValueError(
+                    f"Loaded merge dictionary has {len(self.merge_dict)} merges, "
+                    f"but n_vocab={self.n_vocab} implies {self.n_vocab - 256} merges."
+                )
 
     def train(self, text):
         """
@@ -96,15 +105,22 @@ class Tokenizer:
         if self.merge_dict:
             print("[SYS] Pre-trained tokenizer already loaded. Skipping training...")
             return self.merge_dict
-        
+
         start_time = time.time()
 
-        chunks = PATTERN.findall(text)  # Split into chunks so merges stay within words/punctuation/whitespace
+        # Split into chunks so merges stay within words/punctuation/whitespace
+        chunks = PATTERN.findall(text)
 
-        vocab_size = 256 # Start with a vocabulary size of 256 for all possible byte values
-        num_merges = self.n_vocab - vocab_size # We do as many merges as needed to reach the n_vocab
-        ids = [list(chunk.encode('utf-8')) for chunk in chunks] # List of lists: each list represents a byte-string encoded chunk converted to a list of integer token IDs (with utf-8 encoding) -> [[72, 101, 108, 108, 111], [32], [87, 111, 114, 108, 100], ...]
-        initial_length = sum(len(chunk) for chunk in ids) # Store the initial length of the byte-string for later comparison
+        vocab_size = 256  # Start with a vocabulary size of 256 for all possible byte values
+        num_merges = (
+            self.n_vocab - vocab_size
+        )  # We do as many merges as needed to reach the n_vocab
+        # List of lists: each list represents a byte-string encoded chunk converted to a list of
+        # integer token IDs (with utf-8 encoding)
+        # -> [[72, 101, 108, 108, 111], [32], [87, 111, 114, 108, 100], ...]
+        ids = [list(chunk.encode("utf-8")) for chunk in chunks]
+        # Store the initial length of the byte-string for later comparison
+        initial_length = sum(len(chunk) for chunk in ids)
         for _ in tqdm(range(num_merges), desc="[SYS] Training tokenizer"):
             pairs_freq = Counter()
             for chunk in ids:  # Count pairs within each chunk only, never across boundaries
@@ -112,16 +128,19 @@ class Tokenizer:
             most_common_pair, count = pairs_freq.most_common(1)[0] if pairs_freq else (None, 0)
             if (not most_common_pair) or count < 2:
                 break
-            ids = [merge_pair(chunk, most_common_pair, vocab_size) for chunk in ids]  # Merge each chunk independently
+            # Merge each chunk independently
+            ids = [merge_pair(chunk, most_common_pair, vocab_size) for chunk in ids]
             self.merge_dict[most_common_pair] = vocab_size
             vocab_size += 1
 
         end_time = time.time()
         print(f"[SYS] Training completed in {end_time - start_time:.2f} seconds")
-        final_length = sum(len(chunk) for chunk in ids)  # Total tokens across all chunks, not the number of chunks
-        print(f'[SYS] Original byte-string length: {initial_length}.')
-        print(f'[SYS] BPE tokenized byte-string length: {final_length}.')
-        print(f'[SYS] Reduction in length: {100*(initial_length - final_length)/initial_length:.2f}%')
+        # Total tokens across all chunks, not the number of chunks
+        final_length = sum(len(chunk) for chunk in ids)
+        print(f"[SYS] Original byte-string length: {initial_length}.")
+        print(f"[SYS] BPE tokenized byte-string length: {final_length}.")
+        reduction = 100 * (initial_length - final_length) / initial_length
+        print(f"[SYS] Reduction in length: {reduction:.2f}%")
 
     def encode(self, text):
         """Encodes a snippet of text using the trained tokenizer.
@@ -134,7 +153,7 @@ class Tokenizer:
         """
         # Split the same way as training so merges never cross chunk boundaries
         chunks = PATTERN.findall(text)
-        ids = [list(chunk.encode('utf-8')) for chunk in chunks]  # One byte list per chunk
+        ids = [list(chunk.encode("utf-8")) for chunk in chunks]  # One byte list per chunk
         initial_length = sum(len(chunk) for chunk in ids)
 
         # Apply merges in the order they were learned, independently within each chunk
@@ -144,9 +163,10 @@ class Tokenizer:
         ids = [token for chunk in ids for token in chunk]  # Flatten back to a single token sequence
         final_length = len(ids)
 
-        print(f'[SYS] Original byte-string length: {initial_length}.')
-        print(f'[SYS] BPE tokenized byte-string length: {final_length}.')
-        print(f'[SYS] Reduction in length: {100*(initial_length - final_length)/initial_length:.2f}%')
+        print(f"[SYS] Original byte-string length: {initial_length}.")
+        print(f"[SYS] BPE tokenized byte-string length: {final_length}.")
+        reduction = 100 * (initial_length - final_length) / initial_length
+        print(f"[SYS] Reduction in length: {reduction:.2f}%")
 
         return ids
 
@@ -160,15 +180,16 @@ class Tokenizer:
         Returns:
             str: Decoded string.
         """
-        vocab = {idx: bytes([idx]) for idx in range(256)} # Initial vocab maps byte values to bytes
-        for (p0,p1), new_id in self.merge_dict.items():
-            vocab[new_id] = vocab[p0] + vocab[p1] # Build the new token by concatenating the merged pair
-        
-        byte_string = b"".join(vocab[id] for id in ids) # Decode the BPE token IDs back to bytes
-        text = byte_string.decode('utf-8', errors='replace') # Decode bytes to string
-        
+        vocab = {idx: bytes([idx]) for idx in range(256)}  # Initial vocab maps byte values to bytes
+        for (p0, p1), new_id in self.merge_dict.items():
+            # Build the new token by concatenating the merged pair
+            vocab[new_id] = vocab[p0] + vocab[p1]
+
+        byte_string = b"".join(vocab[id] for id in ids)  # Decode the BPE token IDs back to bytes
+        text = byte_string.decode("utf-8", errors="replace")  # Decode bytes to string
+
         return text
-    
+
     def show_text_tokenization(self, text):
         """
         Tokenizes a snippet of text into a list of tokens (in their string representation).
@@ -182,9 +203,9 @@ class Tokenizer:
         tokens_mapping = get_tokens_mapping(self.merge_dict)
         encoded_text = self.encode(text)
         tokenized_text = [tokens_mapping[id] for id in encoded_text]
-        
+
         return tokenized_text
-    
+
     def save_tokenizer(self, file_path):
         """
         Saves the tokenizer's merge dictionary to a file.
@@ -195,11 +216,5 @@ class Tokenizer:
         # Tuple keys aren't JSON-serializable, so encode each (p0, p1) pair as a
         # "p0,p1" string. __init__ parses them back into tuples on load.
         serializable = {f"{p0},{p1}": new_id for (p0, p1), new_id in self.merge_dict.items()}
-        with open(file_path, 'w', encoding='utf-8') as f:
+        with open(file_path, "w", encoding="utf-8") as f:
             json.dump(serializable, f, ensure_ascii=False, indent=4)
-
-
-
-    
-
-        
