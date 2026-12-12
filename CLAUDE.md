@@ -57,11 +57,16 @@ Permanent choices. Change only with explicit agreement from Pablo.
 - Tooling: `pyproject.toml` for dependencies and tool config, `ruff` for formatting and
   linting, `pytest` for tests.
 - Git: Conventional Commits, one task per commit.
+- Architecture: decoder-only transformer (GPT-style, causal self-attention, next-token
+  prediction). Built up in steps, starting from a bigram baseline.
+- Framework: PyTorch, using tensors and autograd only. Attention, layers and the training loop
+  are written by hand: no `nn.Transformer`, no `nn.MultiheadAttention`, no Hugging Face.
+- Definition of done: a trained model generates coherent, recognizable Friends-style scenes,
+  and its validation loss beats the bigram baseline by a clear margin.
 
 ## To fill together
 
 Open questions to settle with Pablo, then move the answers to "Decisions" and delete them here.
 
-- Target model architecture (e.g. decoder-only transformer) and framework (e.g. PyTorch).
-- Hardware the model is trained on (CPU, local GPU, cloud).
-- What "done" means for the project.
+- Hardware the model is trained on (CPU, local GPU, cloud). Until decided, code stays
+  device-agnostic (the device is a parameter, never hardcoded).
