@@ -17,7 +17,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
-| 2026-12-12 | Add context files (CLAUDE.md, CODING_STYLE.md, TASK_MANAGER.md, INDEX.md) | pending |
+| 2026-12-12 | Add context files (CLAUDE.md, CODING_STYLE.md, TASK_MANAGER.md, INDEX.md) | `620bb89` |
 | 2026-06-13 | Finish tokenization module: BPE tokenizer in `src/`, smoke test, trained merges | `1c97e23` |
 | 2026-06-12 | Add training corpus and empty tokenization notebook               | `d653029` |
 | 2026-06-09 | First commit (README)                                             | `155a0a8` |
