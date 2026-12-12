@@ -10,6 +10,8 @@ every session (see the session protocol in `CLAUDE.md`).
   since a commit can't contain its own hash. Until then it reads `pending`.
 - When a task is finished, move it from "Next" to "Done".
 - "Next" is ordered by priority. Top item is the next thing to do.
+- "Next" is grouped into milestones. Each milestone ends in one PR into `master` (see
+  "Pull requests" in `CLAUDE.md`). Record the PR number next to the milestone when it opens.
 
 ## Done
 
@@ -25,19 +27,37 @@ Newest first.
 
 ## Next
 
-Ordered by priority. Each item is meant to be one commit.
+Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
+
+### Milestone 0: context files (PR open)
+
+Already done, see "Done". Merging it puts the context files on `master`.
+
+### Milestone 1: repo setup
 
 1. `chore`: add `.gitignore` (`__pycache__/`, `.ipynb_checkpoints/`, venvs) and untrack the
    committed `.pyc` files.
 2. `chore`: add `pyproject.toml` with dependencies (`regex`, `tqdm`) and ruff + pytest config.
 3. `test`: replace the print script with pytest tests that assert, use `tmp_path`, and never
    overwrite `artifacts/merge_dict.json`.
-4. `fix`: handle empty text in `Tokenizer.encode` (currently raises `ZeroDivisionError`).
-5. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
-6. `fix`: make `train` return the merge dict on every path, and allow loading a merge dict
+4. `ci`: GitHub Actions workflow running `ruff` and `pytest` on every PR.
+
+### Milestone 2: tokenizer fixes
+
+5. `fix`: handle empty text in `Tokenizer.encode` (currently raises `ZeroDivisionError`).
+6. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
+7. `fix`: make `train` return the merge dict on every path, and allow loading a merge dict
    with fewer merges than `n_vocab - 256` (training can stop early).
-7. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
-8. `style`: run `ruff format` on existing code and add type hints.
-9. `feat`: encode the corpus once into token IDs with a train/val split, saved to `artifacts/`.
-10. Decide training hardware (last open question in `CLAUDE.md`, "To fill together").
-11. `feat`: bigram baseline model in PyTorch.
+8. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
+9. `style`: run `ruff format` on existing code and add type hints.
+
+### Milestone 3: encoded dataset
+
+10. `feat`: encode the corpus once into token IDs with a train/val split, saved to `artifacts/`.
+
+### Milestone 4: bigram baseline
+
+11. Decide training hardware (last open question in `CLAUDE.md`, "To fill together").
+12. `feat`: bigram baseline model in PyTorch.
+13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
+    `CLAUDE.md`, once the baseline's validation loss is known.

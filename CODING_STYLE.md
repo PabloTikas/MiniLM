@@ -110,7 +110,7 @@ def count_pairs_freq(ids: Sequence[int], pairs: Counter | None = None) -> Counte
 ## Git
 
 - **(added)** Conventional Commits: `type: summary` in lowercase imperative, no trailing period.
-  Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`.
+  Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`, `ci`.
   - `feat: add bigram baseline model`
   - `fix: handle empty text in encode`
 - One task, one commit. A commit that needs "and" in its summary is probably two commits.

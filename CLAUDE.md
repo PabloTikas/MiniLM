@@ -57,6 +57,10 @@ Permanent choices. Change only with explicit agreement from Pablo.
 - Tooling: `pyproject.toml` for dependencies and tool config, `ruff` for formatting and
   linting, `pytest` for tests.
 - Git: Conventional Commits, one task per commit.
+- Pull requests: one PR per milestone (a group of related one-task commits that leaves
+  `master` working), from the working branch into `master`. Merged with a merge commit, never
+  squash or rebase, so the commit hashes in `TASK_MANAGER.md` stay valid on `master`.
+  Milestones are defined in `TASK_MANAGER.md`.
 - Architecture: decoder-only transformer (GPT-style, causal self-attention, next-token
   prediction). Built up in steps, starting from a bigram baseline.
 - Framework: PyTorch, using tensors and autograd only. Attention, layers and the training loop
