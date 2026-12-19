@@ -87,11 +87,14 @@ class Tokenizer:
                 tuple(int(x) for x in key.split(",")): new_id for key, new_id in raw.items()
             }
 
-            if len(self.merge_dict) != self.n_vocab - 256:
+            if len(self.merge_dict) > self.n_vocab - 256:
                 raise ValueError(
                     f"Loaded merge dictionary has {len(self.merge_dict)} merges, "
-                    f"but n_vocab={self.n_vocab} implies {self.n_vocab - 256} merges."
+                    f"but n_vocab={self.n_vocab} allows at most {self.n_vocab - 256} merges."
                 )
+            # Fewer merges means training stopped early. n_vocab always holds the real vocab
+            # size, since the model's embedding table will be sized from it.
+            self._shrink_n_vocab_to_merges()
 
     def train(self, text):
         """
@@ -107,6 +110,7 @@ class Tokenizer:
             return self.merge_dict
         if not text:
             # Nothing to learn from, and the length stats below would divide by zero
+            self._shrink_n_vocab_to_merges()
             return self.merge_dict
 
         start_time = time.time()
@@ -144,6 +148,20 @@ class Tokenizer:
         print(f"[SYS] BPE tokenized byte-string length: {final_length}.")
         reduction = 100 * (initial_length - final_length) / initial_length
         print(f"[SYS] Reduction in length: {reduction:.2f}%")
+
+        # Training stops early once no pair occurs twice, so fewer merges than requested
+        self._shrink_n_vocab_to_merges()
+        return self.merge_dict
+
+    def _shrink_n_vocab_to_merges(self):
+        """Set n_vocab to the real vocab size (256 bytes plus one token per merge)."""
+        actual_n_vocab = 256 + len(self.merge_dict)
+        if actual_n_vocab < self.n_vocab:
+            print(
+                f"[SYS] Only {len(self.merge_dict)} merges available, so n_vocab shrinks from "
+                f"{self.n_vocab} to {actual_n_vocab}."
+            )
+            self.n_vocab = actual_n_vocab
 
     def encode(self, text):
         """Encodes a snippet of text using the trained tokenizer.

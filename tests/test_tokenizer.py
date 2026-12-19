@@ -119,13 +119,13 @@ def test_save_and_load_roundtrip(trained_tokenizer: Tokenizer, tmp_path: Path) -
     assert loaded.encode(text) == trained_tokenizer.encode(text)
 
 
-def test_load_rejects_merge_dict_with_wrong_n_vocab(
+def test_load_with_larger_n_vocab_shrinks_to_merges(
     trained_tokenizer: Tokenizer, tmp_path: Path
 ) -> None:
     path = tmp_path / "merge_dict.json"
     trained_tokenizer.save_tokenizer(path)
-    with pytest.raises(ValueError, match="merges"):
-        Tokenizer(n_vocab=TRAIN_N_VOCAB + 1, merge_dict_path=path)
+    loaded = Tokenizer(n_vocab=TRAIN_N_VOCAB + 1, merge_dict_path=path)
+    assert loaded.n_vocab == 256 + len(trained_tokenizer.merge_dict)
 
 
 def test_committed_merge_dict_roundtrips_friends_lines() -> None:
@@ -146,16 +146,14 @@ def test_train_on_empty_text_learns_no_merges() -> None:
     assert tokenizer.merge_dict == {}
 
 
-# Known bugs: strict xfail, so each test fails once its fix lands and the marker must go.
+# Early-stopped training
 
 
-@pytest.mark.xfail(strict=True, reason="Task 7: train returns None after training")
 def test_train_returns_merge_dict() -> None:
     tokenizer = Tokenizer(n_vocab=TRAIN_N_VOCAB)
     assert tokenizer.train(TRAIN_TEXT) == tokenizer.merge_dict
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError, reason="Task 7: early-stopped dict can't load")
 def test_load_merge_dict_from_early_stopped_training(tmp_path: Path) -> None:
     # "ab" has a single pair that occurs once, so training stops before any merge
     tokenizer = Tokenizer(n_vocab=300)
@@ -164,6 +162,21 @@ def test_load_merge_dict_from_early_stopped_training(tmp_path: Path) -> None:
     tokenizer.save_tokenizer(path)
     loaded = Tokenizer(n_vocab=300, merge_dict_path=path)
     assert loaded.merge_dict == tokenizer.merge_dict
+
+
+def test_early_stopped_training_shrinks_n_vocab_to_real_size() -> None:
+    tokenizer = Tokenizer(n_vocab=300)
+    tokenizer.train("ab")
+    assert tokenizer.n_vocab == 256
+
+
+def test_loading_more_merges_than_n_vocab_allows_raises(tmp_path: Path) -> None:
+    tokenizer = Tokenizer(n_vocab=TRAIN_N_VOCAB)
+    tokenizer.train(TRAIN_TEXT)
+    path = tmp_path / "merge_dict.json"
+    tokenizer.save_tokenizer(path)
+    with pytest.raises(ValueError, match="at most"):
+        Tokenizer(n_vocab=256, merge_dict_path=path)
 
 
 # Slow
