@@ -7,17 +7,16 @@ each is for and when it changed. Updated at the end of every session.
 
 | File              | Purpose                                                    | Read when                | Created    | Last updated |
 |-------------------|------------------------------------------------------------|--------------------------|------------|--------------|
-| `INDEX.md`        | Entry point: this table and the last session summary       | Start of every session   | 2026-12-12 | 2026-12-12   |
-| `CLAUDE.md`       | Stable project context, session protocol, permanent decisions | Start of every session (auto-loaded) | 2026-12-12 | 2026-12-12 |
-| `TASK_MANAGER.md` | Done tasks with commits, and what's next                   | Start of every session   | 2026-12-12 | 2026-12-12   |
+| `INDEX.md`        | Entry point: this table and the last session summary       | Start of every session   | 2026-12-12 | 2026-12-19   |
+| `CLAUDE.md`       | Stable project context, session protocol, permanent decisions | Start of every session (auto-loaded) | 2026-12-12 | 2026-12-19 |
+| `TASK_MANAGER.md` | Done tasks with commits, and what's next                   | Start of every session   | 2026-12-12 | 2026-12-19   |
 | `CODING_STYLE.md` | How code is written here                                   | Before writing any code  | 2026-12-12 | 2026-12-12   |
 
 ## Last session
 
-**2026-12-12 (session 2):** PR #1 merged. Finished Milestone 1 (repo setup): `.gitignore`,
-`pyproject.toml`, ruff formatting of existing code (moved here from task 9 so CI starts
-green), 21 pytest tests plus strict xfails for the bugs in tasks 5 and 7, a CI workflow and
-cleared notebook outputs. Opened PR #2. Next: Milestone 2, starting at the top of "Next".
+**2026-12-19 (session 3):** PR #2 (Milestone 1) is merged. Recorded the learning-first way of
+working in `CLAUDE.md`: Pablo leads the thinking and writes the code that has learning value,
+Claude asks, hints and reviews. Next: Milestone 2, starting with task 5.
 
 ## Maintaining this file
 

@@ -19,6 +19,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-19 | Record learning-first way of working in CLAUDE.md (Decisions) | `da6fc55` |
 | 2026-12-12 | Clear notebook outputs | `7471a87` |
 | 2026-12-12 | Add CI workflow running ruff and pytest on Python 3.11 and 3.13 | `a1e2239` |
 | 2026-12-12 | Replace tokenizer print script with pytest tests (incl. strict xfails for tasks 5, 7) | `ba65518` |
@@ -35,10 +36,6 @@ Newest first.
 ## Next
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
-
-### Milestone 1: repo setup (PR #2, open)
-
-All done, see "Done". Merging it puts setup, tests and CI on `master`.
 
 ### Milestone 2: tokenizer fixes
 
