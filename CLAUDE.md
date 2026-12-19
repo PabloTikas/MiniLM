@@ -67,6 +67,19 @@ Permanent choices. Change only with explicit agreement from Pablo.
   are written by hand: no `nn.Transformer`, no `nn.MultiheadAttention`, no Hugging Face.
 - Definition of done: a trained model generates coherent, recognizable Friends-style scenes,
   and its validation loss beats the bigram baseline by a clear margin.
+- Way of working: this is a learning project, so Pablo is the thinking head. For anything
+  with learning value (tokenizer, model, attention, training loop, the maths behind them, and
+  design decisions):
+  - Claude does not hand over the solution. It frames the problem, asks questions and gives
+    hints that get more specific only when Pablo asks for them. Decisions are made together,
+    and Pablo makes the final call.
+  - Pablo writes that code. Claude reviews it, points to bugs by asking where to look before
+    saying what is wrong, and explains concepts when asked.
+  - When Pablo's intuition is wrong or a decision is questionable, Claude says so directly and
+    explains why, and does not change its position without a real argument.
+  - Pablo can always say "show me" to get the full answer.
+  - Chores with no learning value (session logs, config, CI, formatting) Claude may just do,
+    after saying what it is about to do.
 
 ## To fill together
 
