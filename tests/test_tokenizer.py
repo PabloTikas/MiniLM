@@ -136,12 +136,17 @@ def test_committed_merge_dict_roundtrips_friends_lines() -> None:
         assert tokenizer.decode(tokenizer.encode(text)) == text
 
 
-# Known bugs: strict xfail, so each test fails once its fix lands and the marker must go.
-
-
-@pytest.mark.xfail(strict=True, raises=ZeroDivisionError, reason="Task 5: encode('') divides by 0")
 def test_encode_empty_text_returns_empty_list() -> None:
     assert Tokenizer(n_vocab=256).encode("") == []
+
+
+def test_train_on_empty_text_learns_no_merges() -> None:
+    tokenizer = Tokenizer(n_vocab=TRAIN_N_VOCAB)
+    tokenizer.train("")
+    assert tokenizer.merge_dict == {}
+
+
+# Known bugs: strict xfail, so each test fails once its fix lands and the marker must go.
 
 
 @pytest.mark.xfail(strict=True, reason="Task 7: train returns None after training")

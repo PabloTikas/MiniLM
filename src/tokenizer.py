@@ -105,6 +105,9 @@ class Tokenizer:
         if self.merge_dict:
             print("[SYS] Pre-trained tokenizer already loaded. Skipping training...")
             return self.merge_dict
+        if not text:
+            # Nothing to learn from, and the length stats below would divide by zero
+            return self.merge_dict
 
         start_time = time.time()
 
@@ -151,6 +154,10 @@ class Tokenizer:
         Returns:
             ids (List[int]): List of integer token IDs.
         """
+        if not text:
+            # Nothing to encode, and the length stats below would divide by zero
+            return []
+
         # Split the same way as training so merges never cross chunk boundaries
         chunks = PATTERN.findall(text)
         ids = [list(chunk.encode("utf-8")) for chunk in chunks]  # One byte list per chunk
