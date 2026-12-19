@@ -14,9 +14,10 @@ each is for and when it changed. Updated at the end of every session.
 
 ## Last session
 
-**2026-12-19 (session 3):** PR #2 (Milestone 1) is merged. Recorded a way of working in
-`CLAUDE.md`, then replaced it the same session: Pablo leads and makes the design decisions,
-Claude writes the code as a colleague and flags risky decisions. Next: Milestone 2, starting with task 5.
+**2026-12-19 (session 3):** PR #2 merged. Settled the way of working in `CLAUDE.md`: Pablo
+leads and decides, Claude writes most code and walks through its decisions. Fixed tasks 5
+(empty text) and 7 (`n_vocab` shrinks to the real size after early stop). Tokenizer cleanup
+moved after the bigram. Next: Milestone 3 (encoded dataset).
 
 ## Maintaining this file
 

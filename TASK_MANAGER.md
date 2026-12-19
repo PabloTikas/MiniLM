@@ -19,6 +19,9 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-19 | Task 7: `train` returns the merge dict, `n_vocab` shrinks to the real size after early stop | `4557688` |
+| 2026-12-19 | Task 5: handle empty text in `encode` and `train` | `8d9bbb1` |
+| 2026-12-19 | Add code walkthroughs and Pablo-written parts to way of working | `807ee5f` |
 | 2026-12-19 | Replace way of working: Pablo leads decisions, Claude writes the code | `486c88f` |
 | 2026-12-19 | Record learning-first way of working in CLAUDE.md (Decisions) | `da6fc55` |
 | 2026-12-12 | Clear notebook outputs | `7471a87` |
@@ -38,21 +41,10 @@ Newest first.
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
 
-### Milestone 2: tokenizer fixes
+### Milestone 2: tokenizer bug fixes
 
-Task numbers are kept stable: the xfail tests in `tests/test_tokenizer.py` refer to them.
-Task 7 matters more than its position suggests: any corpus can stop training early, and the
-tokenizer then can't reload its own saved merges.
-
-5. `fix`: handle empty text in `Tokenizer.encode` (currently raises `ZeroDivisionError`).
-6. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
-7. `fix`: make `train` return the merge dict on every path, and allow loading a merge dict
-   with fewer merges than `n_vocab - 256` (training can stop early).
-8. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
-9. `style`: add type hints and Google-style docstrings to `src/tokenizer.py` (the `ruff format`
-   part moved to Milestone 1 so CI was green from the start). Also move the trailing comment
-   off the wrapped `num_merges = (...)` line in `train`, and turn the comment above
-   `__init__` into its docstring.
+Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
+(tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
 ### Milestone 3: encoded dataset
 
@@ -64,3 +56,11 @@ tokenizer then can't reload its own saved merges.
 12. `feat`: bigram baseline model in PyTorch.
 13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
     `CLAUDE.md`, once the baseline's validation loss is known.
+
+### Later: tokenizer cleanup (moved after the bigram, nothing here blocks training)
+
+6. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
+8. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
+9. `style`: add type hints and Google-style docstrings to `src/tokenizer.py`. Also move the
+   trailing comment off the wrapped `num_merges = (...)` line in `train`, and turn the comment
+   above `__init__` into its docstring.
