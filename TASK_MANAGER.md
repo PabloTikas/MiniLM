@@ -19,6 +19,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-19 | Replace way of working: Pablo leads decisions, Claude writes the code | `486c88f` |
 | 2026-12-19 | Record learning-first way of working in CLAUDE.md (Decisions) | `da6fc55` |
 | 2026-12-12 | Clear notebook outputs | `7471a87` |
 | 2026-12-12 | Add CI workflow running ruff and pytest on Python 3.11 and 3.13 | `a1e2239` |

@@ -14,9 +14,9 @@ each is for and when it changed. Updated at the end of every session.
 
 ## Last session
 
-**2026-12-19 (session 3):** PR #2 (Milestone 1) is merged. Recorded the learning-first way of
-working in `CLAUDE.md`: Pablo leads the thinking and writes the code that has learning value,
-Claude asks, hints and reviews. Next: Milestone 2, starting with task 5.
+**2026-12-19 (session 3):** PR #2 (Milestone 1) is merged. Recorded a way of working in
+`CLAUDE.md`, then replaced it the same session: Pablo leads and makes the design decisions,
+Claude writes the code as a colleague and flags risky decisions. Next: Milestone 2, starting with task 5.
 
 ## Maintaining this file
 
