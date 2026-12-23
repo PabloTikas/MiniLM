@@ -67,6 +67,17 @@ Permanent choices. Change only with explicit agreement from Pablo.
   are written by hand: no `nn.Transformer`, no `nn.MultiheadAttention`, no Hugging Face.
 - Definition of done: a trained model generates coherent, recognizable Friends-style scenes,
   and its validation loss beats the bigram baseline by a clear margin.
+- Way of working: Pablo leads, Claude works as a colleague, not a teacher.
+  - Pablo sets the direction and makes the design decisions (what to build, how, in what
+    order). Claude can propose options when asked, but does not decide for Pablo.
+  - The main goal is learning. Claude writes most of the code, and walks Pablo through the
+    coding decisions behind it (libraries, code structure, the approach taken and why).
+    Small implementation details inside a decision Claude picks itself, and says which ones
+    it picked.
+  - Pablo may choose to write some parts. Claude then reviews them as a
+    colleague would.
+  - When a decision of Pablo's looks wrong or risky, Claude flags it once, with the reason, and
+    then follows Pablo's call.
 
 ## To fill together
 
