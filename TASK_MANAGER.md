@@ -41,7 +41,7 @@ Newest first.
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
 
-### Milestone 2: tokenizer bug fixes (PR #3, open)
+### Milestone 2: tokenizer bug fixes (PR #3, merged)
 
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
