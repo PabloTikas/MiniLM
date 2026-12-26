@@ -19,6 +19,9 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-26 | Retrain tokenizer on the cleaned corpus | `977086f` |
+| 2026-12-26 | Count each distinct chunk once when training the tokenizer (same merges) | `87cebcf` |
+| 2026-12-26 | Clean the corpus before encoding (`src/clean_corpus.py`) | `ce4c8ae` |
 | 2026-12-19 | Task 7: `train` returns the merge dict, `n_vocab` shrinks to the real size after early stop | `4557688` |
 | 2026-12-19 | Task 5: handle empty text in `encode` and `train` | `8d9bbb1` |
 | 2026-12-19 | Add code walkthroughs and Pablo-written parts to way of working | `807ee5f` |
@@ -41,12 +44,17 @@ Newest first.
 
 Ordered by priority, grouped by milestone. Each numbered item is meant to be one commit.
 
-### Milestone 2: tokenizer bug fixes (PR #3, open)
+### Milestone 2: tokenizer bug fixes (PR #3, merged)
 
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
 ### Milestone 3: encoded dataset
+
+Corpus cleaning is done: run `python -m src.clean_corpus` to regenerate
+`artifacts/corpus_clean.txt` (not committed). Pablo's choices: keep scene and action
+directions, one `Name: text` line per turn, ASCII punctuation, tokenizer retrained on the
+clean text. Encode the clean corpus, not the raw one.
 
 10. `feat`: encode the corpus once into token IDs with a train/val split, saved to `artifacts/`.
 

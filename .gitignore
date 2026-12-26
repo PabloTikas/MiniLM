@@ -17,3 +17,6 @@ env/
 
 # OS
 .DS_Store
+
+# Regenerable with python -m src.clean_corpus
+artifacts/corpus_clean.txt
