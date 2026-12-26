@@ -40,3 +40,28 @@ def test_clean_separates_episodes_with_a_blank_line() -> None:
 
 def test_clean_joins_speaker_names_split_over_two_lines() -> None:
     assert clean("Monica and\nChandler: Hey!\n") == "Monica and Chandler: Hey!\n"
+
+
+def test_clean_drops_every_header_line_between_title_and_first_scene() -> None:
+    raw = (
+        "Ross: Bye.\n\nFriends 918 - The one with the lottery\n\nFriends\n\n"
+        "918 - The one with the lottery\n\nAired: 3/4/2003\n\nWritten by:\n\nSomeone\n\n"
+        "Produced by: A & B\n\n(someone@example.com)\n\n[Scene: Central Perk]\n\nJoey: Hey.\n"
+    )
+    assert clean(raw) == "Ross: Bye.\n\n[Scene: Central Perk]\nJoey: Hey.\n"
+
+
+def test_clean_recognizes_numbered_and_abbreviated_titles() -> None:
+    titles = (
+        "Friends - 923-924 - The one in Barbados",
+        "Friends - 10.17-10.18 - The Last One",
+        "914 The One With the Blind Dates",
+        "912 - TOW Phoebe's Rats",
+    )
+    for title in titles:
+        assert clean(f"Ross: Bye.\n\n{title}\n\nJoey: Hey.\n") == "Ross: Bye.\n\nJoey: Hey.\n"
+
+
+def test_clean_keeps_the_word_friends_inside_speech() -> None:
+    raw = "Conan:\nTradition here on\nFriends\nafter every taping.\n\nAll:\nFriends!\n"
+    assert clean(raw) == "Conan: Tradition here on Friends after every taping.\nAll: Friends!\n"
