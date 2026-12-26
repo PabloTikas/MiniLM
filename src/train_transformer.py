@@ -35,7 +35,7 @@ def main() -> None:
     tokenizer = Tokenizer(merge_dict_path=MERGE_DICT_PATH)
     train_data, val_data = load_ids(TRAIN_PATH), load_ids(VAL_PATH)
 
-    model = Transformer(tokenizer.n_vocab, N_EMBD).to(device)
+    model = Transformer(tokenizer.n_vocab, N_EMBD, BLOCK_SIZE).to(device)
     logger.info(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
     val_loss = train(model, train_data, val_data, device, MAX_STEPS, LEARNING_RATE)
     logger.info(f"Trained: train {evaluate(model, train_data, device):.4f}, val {val_loss:.4f}")
