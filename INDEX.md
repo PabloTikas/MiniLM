@@ -14,7 +14,7 @@ each is for and when it changed. Updated at the end of every session.
 
 ## Last session
 
-**2026-12-26 (session 3):** PRs #2 and #3 merged. After them: added corpus cleaning, sped up tokenizer
+**2026-12-26 (session 3):** PRs #2, #3 and #4 merged. After #3: added corpus cleaning, sped up tokenizer
 training and retrained on the clean text. Next: Milestone 3, encode with a train/val split
 (split and file format still to be decided by Pablo).
 
