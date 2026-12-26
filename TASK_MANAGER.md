@@ -19,6 +19,10 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-26 | Task 10: encode the corpus with a train/val split (`src/encode_corpus.py`) | `3981b14` |
+| 2026-12-26 | Task 8: encode by lowest-rank merge, each distinct chunk once (same output) | `695a343` |
+| 2026-12-26 | Retrain tokenizer on the fixed corpus | `7a1d7a0` |
+| 2026-12-26 | Drop episode headers left in the cleaned corpus, recognize missed titles | `a0f33e5` |
 | 2026-12-26 | Retrain tokenizer on the cleaned corpus | `977086f` |
 | 2026-12-26 | Count each distinct chunk once when training the tokenizer (same merges) | `87cebcf` |
 | 2026-12-26 | Clean the corpus before encoding (`src/clean_corpus.py`) | `ce4c8ae` |
@@ -49,14 +53,16 @@ Ordered by priority, grouped by milestone. Each numbered item is meant to be one
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
-### Milestone 3: encoded dataset
+### Milestone 3: encoded dataset (cleaning merged in PR #4, encoding in PR #5)
 
-Corpus cleaning is done: run `python -m src.clean_corpus` to regenerate
-`artifacts/corpus_clean.txt` (not committed). Pablo's choices: keep scene and action
-directions, one `Name: text` line per turn, ASCII punctuation, tokenizer retrained on the
-clean text. Encode the clean corpus, not the raw one.
+Done, see "Done". To regenerate the data (not committed), run `python -m src.clean_corpus` and
+then `python -m src.encode_corpus`, which writes `artifacts/train.npy` and `artifacts/val.npy`.
+Pablo's choices:
 
-10. `feat`: encode the corpus once into token IDs with a train/val split, saved to `artifacts/`.
+- Cleaning: keep scene and action directions, one `Name: text` line per turn, ASCII punctuation,
+  tokenizer retrained on the clean text.
+- Split: whole episodes, every 10th one goes to validation (206 train, 22 validation).
+- Format: NumPy `.npy`, `uint16`.
 
 ### Milestone 4: bigram baseline
 
@@ -68,7 +74,6 @@ clean text. Encode the clean corpus, not the raw one.
 ### Later: tokenizer cleanup (moved after the bigram, nothing here blocks training)
 
 6. `refactor`: replace `[SYS]` prints in `src/tokenizer.py` with `logging`.
-8. `perf`: encode by merging the lowest-rank pair instead of looping over every merge.
 9. `style`: add type hints and Google-style docstrings to `src/tokenizer.py`. Also move the
    trailing comment off the wrapped `num_merges = (...)` line in `train`, and turn the comment
    above `__init__` into its docstring.

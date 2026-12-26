@@ -38,10 +38,16 @@ SPEAKER = re.compile(
 SPLIT_SPEAKER = re.compile(
     r"\b((?:[A-Z][a-z]+, )*(?:[A-Z][a-z]+,? and|The|Male))[ \t]*\n(?=[A-Z][\w ]{0,20}:)"
 )
-# Titles may carry a prefix, e.g. "Friends - 10.11 - The One ..." or "908 - The One ..."
+# Titles may carry a prefix, e.g. "Friends - 10.11 - The One ..." or "908 - The One ...". With a
+# prefix any casing is a title; without one, "the one ..." in lowercase is ordinary speech.
 TITLE = re.compile(
-    r"^(?:(?i:friends\b[^a-z]{0,12}the (?:last )?one)\b"
-    r"|(?:\d{3,4}\s*-\s*)?(?:The (?:Last )?One|THE (?:LAST )?ONE)\b)"
+    r"^(?:(?i:(?:friends\b[^a-z]{0,20}|\d{3,4}(?:-\d{3,4})?\s*-?\s*)(?:the (?:last )?one|TOW))\b"
+    r"|(?:The (?:Last )?One|THE (?:LAST )?ONE)\b"
+    r"|Friends: The Stuff You've Never Seen$)"
+)
+# Header fields that look like a speaker label, e.g. "Aired: 3/13/2003" or "With Help From: X"
+HEADER_FIELD = re.compile(
+    r"^(?:[\w ]*\b(?:by|from|alphabet)|aired|teleplay|story|note)\s*:", re.IGNORECASE
 )
 CREDIT = re.compile(
     r"^[\W_]*(?:[\w&,' ]{0,30}"
@@ -51,7 +57,7 @@ CREDIT = re.compile(
 )
 MARKER = re.compile(
     r"^\W*(?:(?:opening|closing|ending|end) (?:credits|titles)|commercial break|to be continued|"
-    r"(?:the )?end|credits)\W*$",
+    r"(?:the )?end|end tag|untitled document|credits|(?-i:FRIENDS))\W*$",
     re.IGNORECASE,
 )
 # The same markers glued to the end of a spoken line
@@ -122,6 +128,7 @@ def clean(text: str) -> str:
     turn = ""
     after_blank = True
     in_credit = False
+    in_header = False
 
     def flush() -> None:
         nonlocal turn
@@ -139,6 +146,7 @@ def clean(text: str) -> str:
             continue
         if TITLE.match(line) and after_blank:
             flush()
+            in_header = True
             if episodes[-1]:
                 episodes.append([])
             continue
@@ -151,6 +159,12 @@ def clean(text: str) -> str:
             continue
 
         speaker = SPEAKER.match(line)
+        if in_header:
+            # Everything between the title and the first scene or speaker is metadata
+            is_direction = line.startswith(("[", "(")) and "@" not in line
+            if HEADER_FIELD.match(line) or not (speaker or is_direction):
+                continue
+            in_header = False
         if in_credit:
             # The lines right after a credit are the author names
             if not speaker and not line.startswith(("[", "(")):

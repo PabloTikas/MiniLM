@@ -50,6 +50,27 @@ def merge_pair(ids, pair_to_merge, new_id):
     return new_ids
 
 
+def merge_chunk(ids, merge_dict):
+    """Apply every learned merge to one chunk, always merging the earliest-learned pair first.
+
+    Gives the same result as looping over all merges in order: a merge only creates pairs that
+    were learned after it, so no earlier merge can become applicable again.
+
+    Args:
+        ids (List[int]): Byte values of the chunk.
+        merge_dict (dict): Mapping of (id1, id2) pairs to the ID they merge into.
+    Returns:
+        List[int]: Token IDs of the chunk.
+    """
+    while len(ids) > 1:
+        # New IDs are handed out in learning order, so the lowest one is the earliest merge
+        pair = min(zip(ids, ids[1:]), key=lambda p: merge_dict.get(p, float("inf")))
+        if pair not in merge_dict:
+            break
+        ids = merge_pair(ids, pair, merge_dict[pair])
+    return ids
+
+
 def get_tokens_mapping(merge_dict):
     """
     Builds a dictionary mapping token IDs to their corresponding string representations.
@@ -185,14 +206,14 @@ class Tokenizer:
 
         # Split the same way as training so merges never cross chunk boundaries
         chunks = PATTERN.findall(text)
-        ids = [list(chunk.encode("utf-8")) for chunk in chunks]  # One byte list per chunk
-        initial_length = sum(len(chunk) for chunk in ids)
+        initial_length = len(text.encode("utf-8"))
 
-        # Apply merges in the order they were learned, independently within each chunk
-        for (id0, id1), new_id in self.merge_dict.items():
-            ids = [merge_pair(chunk, (id0, id1), new_id) for chunk in ids]
-
-        ids = [token for chunk in ids for token in chunk]  # Flatten back to a single token sequence
+        # Identical chunks always encode the same way, so each distinct one is merged only once
+        chunk_ids = {
+            chunk: merge_chunk(list(chunk.encode("utf-8")), self.merge_dict)
+            for chunk in set(chunks)
+        }
+        ids = [token for chunk in chunks for token in chunk_ids[chunk]]
         final_length = len(ids)
 
         print(f"[SYS] Original byte-string length: {initial_length}.")

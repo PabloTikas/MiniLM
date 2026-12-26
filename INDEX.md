@@ -14,9 +14,10 @@ each is for and when it changed. Updated at the end of every session.
 
 ## Last session
 
-**2026-12-26 (session 3):** PRs #2 and #3 merged. After them: added corpus cleaning, sped up tokenizer
-training and retrained on the clean text. Next: Milestone 3, encode with a train/val split
-(split and file format still to be decided by Pablo).
+**2026-12-26 (session 4):** Milestone 3 finished: fixed episode headers leaking into the clean
+corpus, retrained the tokenizer, sped up `encode` (task 8, moved forward because encoding needed
+it) and encoded the corpus with an episode-level split. Next: merge PR #5, then
+Milestone 4, starting with the training hardware decision.
 
 ## Maintaining this file
 
