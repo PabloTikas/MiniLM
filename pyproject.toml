@@ -5,6 +5,7 @@ description = "A small language model built from scratch, as a learning project.
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "numpy",
     "regex",
     "tqdm",
 ]

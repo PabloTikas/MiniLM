@@ -20,3 +20,7 @@ env/
 
 # Regenerable with python -m src.clean_corpus
 artifacts/corpus_clean.txt
+
+# Regenerable with python -m src.encode_corpus
+artifacts/train.npy
+artifacts/val.npy
