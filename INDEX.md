@@ -16,8 +16,8 @@ each is for and when it changed. Updated at the end of every session.
 
 **2026-12-26 (session 4):** Milestone 3 finished: fixed episode headers leaking into the clean
 corpus, retrained the tokenizer, sped up `encode` (task 8, moved forward because encoding needed
-it) and encoded the corpus with an episode-level split. Next: merge PR #5, then
-Milestone 4, starting with the training hardware decision.
+it) and encoded the corpus with an episode-level split. PR #5 merged. Next:
+Milestone 4, the bigram baseline (trains on the cloud VM CPU).
 
 ## Maintaining this file
 

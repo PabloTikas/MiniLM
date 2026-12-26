@@ -83,5 +83,5 @@ Permanent choices. Change only with explicit agreement from Pablo.
 
 Open questions to settle with Pablo, then move the answers to "Decisions" and delete them here.
 
-- Hardware the model is trained on (CPU, local GPU, cloud). Until decided, code stays
+- Hardware the transformer is trained on (CPU, local GPU, cloud). Until decided, code stays
   device-agnostic (the device is a parameter, never hardcoded).

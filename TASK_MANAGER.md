@@ -19,6 +19,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-26 | Task 11: the bigram trains on the cloud VM CPU | `pending` |
 | 2026-12-26 | Task 10: encode the corpus with a train/val split (`src/encode_corpus.py`) | `3981b14` |
 | 2026-12-26 | Task 8: encode by lowest-rank merge, each distinct chunk once (same output) | `695a343` |
 | 2026-12-26 | Retrain tokenizer on the fixed corpus | `7a1d7a0` |
@@ -53,7 +54,7 @@ Ordered by priority, grouped by milestone. Each numbered item is meant to be one
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
-### Milestone 3: encoded dataset (cleaning merged in PR #4, encoding in PR #5)
+### Milestone 3: encoded dataset (PRs #4 and #5, merged)
 
 Done, see "Done". To regenerate the data (not committed), run `python -m src.clean_corpus` and
 then `python -m src.encode_corpus`, which writes `artifacts/train.npy` and `artifacts/val.npy`.
@@ -66,7 +67,9 @@ Pablo's choices:
 
 ### Milestone 4: bigram baseline
 
-11. Decide training hardware (last open question in `CLAUDE.md`, "To fill together").
+The bigram trains on the CPU of the cloud VM (no GPU). The hardware for the transformer is
+still open (`CLAUDE.md`, "To fill together").
+
 12. `feat`: bigram baseline model in PyTorch.
 13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
     `CLAUDE.md`, once the baseline's validation loss is known.
