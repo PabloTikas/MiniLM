@@ -82,7 +82,8 @@ Baseline results (validation loss, nats per token; uniform guessing is 8.006):
 The counting table is the better bigram. The smoothing value was picked on validation.
 
 13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
-    `CLAUDE.md`, once the baseline's validation loss is known.
+    `CLAUDE.md`. Pablo's call: decide after seeing the first transformer. The bigram to beat is
+    3.970 validation loss.
 
 ### Later: tokenizer cleanup (moved after the bigram, nothing here blocks training)
 
