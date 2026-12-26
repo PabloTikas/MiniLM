@@ -16,7 +16,7 @@ each is for and when it changed. Updated at the end of every session.
 
 **2026-12-26 (session 4):** Milestone 3 finished: fixed episode headers leaking into the clean
 corpus, retrained the tokenizer, sped up `encode` (task 8, moved forward because encoding needed
-it) and encoded the corpus with an episode-level split. Next: open the Milestone 3 PR, then
+it) and encoded the corpus with an episode-level split. Next: merge PR #5, then
 Milestone 4, starting with the training hardware decision.
 
 ## Maintaining this file

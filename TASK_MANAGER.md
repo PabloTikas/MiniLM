@@ -53,7 +53,7 @@ Ordered by priority, grouped by milestone. Each numbered item is meant to be one
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
-### Milestone 3: encoded dataset (cleaning merged in PR #4, encoding done, PR to open)
+### Milestone 3: encoded dataset (cleaning merged in PR #4, encoding in PR #5)
 
 Done, see "Done". To regenerate the data (not committed), run `python -m src.clean_corpus` and
 then `python -m src.encode_corpus`, which writes `artifacts/train.npy` and `artifacts/val.npy`.
