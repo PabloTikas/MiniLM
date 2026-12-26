@@ -7,17 +7,16 @@ each is for and when it changed. Updated at the end of every session.
 
 | File              | Purpose                                                    | Read when                | Created    | Last updated |
 |-------------------|------------------------------------------------------------|--------------------------|------------|--------------|
-| `INDEX.md`        | Entry point: this table and the last session summary       | Start of every session   | 2026-12-12 | 2026-12-19   |
+| `INDEX.md`        | Entry point: this table and the last session summary       | Start of every session   | 2026-12-12 | 2026-12-26   |
 | `CLAUDE.md`       | Stable project context, session protocol, permanent decisions | Start of every session (auto-loaded) | 2026-12-12 | 2026-12-19 |
-| `TASK_MANAGER.md` | Done tasks with commits, and what's next                   | Start of every session   | 2026-12-12 | 2026-12-19   |
+| `TASK_MANAGER.md` | Done tasks with commits, and what's next                   | Start of every session   | 2026-12-12 | 2026-12-26   |
 | `CODING_STYLE.md` | How code is written here                                   | Before writing any code  | 2026-12-12 | 2026-12-12   |
 
 ## Last session
 
-**2026-12-19 (session 3):** PRs #2 and #3 merged. Settled the way of working in `CLAUDE.md`: Pablo
-leads and decides, Claude writes most code and walks through its decisions. Fixed tasks 5
-(empty text) and 7 (`n_vocab` shrinks to the real size after early stop). Tokenizer cleanup
-moved after the bigram. Next: Milestone 3 (encoded dataset).
+**2026-12-26 (session 3):** PRs #2 and #3 merged. After them: added corpus cleaning, sped up tokenizer
+training and retrained on the clean text. Next: Milestone 3, encode with a train/val split
+(split and file format still to be decided by Pablo).
 
 ## Maintaining this file
 
