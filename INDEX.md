@@ -8,16 +8,15 @@ each is for and when it changed. Updated at the end of every session.
 | File              | Purpose                                                    | Read when                | Created    | Last updated |
 |-------------------|------------------------------------------------------------|--------------------------|------------|--------------|
 | `INDEX.md`        | Entry point: this table and the last session summary       | Start of every session   | 2026-12-12 | 2026-12-26   |
-| `CLAUDE.md`       | Stable project context, session protocol, permanent decisions | Start of every session (auto-loaded) | 2026-12-12 | 2026-12-19 |
+| `CLAUDE.md`       | Stable project context, session protocol, permanent decisions | Start of every session (auto-loaded) | 2026-12-12 | 2026-12-26 |
 | `TASK_MANAGER.md` | Done tasks with commits, and what's next                   | Start of every session   | 2026-12-12 | 2026-12-26   |
 | `CODING_STYLE.md` | How code is written here                                   | Before writing any code  | 2026-12-12 | 2026-12-12   |
 
 ## Last session
 
-**2026-12-26 (session 4):** Milestone 3 finished: fixed episode headers leaking into the clean
-corpus, retrained the tokenizer, sped up `encode` (task 8, moved forward because encoding needed
-it) and encoded the corpus with an episode-level split. PR #5 merged.
-Bigram baseline done (counts: val 3.970, gradient: 4.123). Next: merge PR #6, then plan the transformer milestone (the numeric target is decided after its first run).
+**2026-12-26 (session 4):** Milestones 3 (encoded dataset, PR #5) and 4 (bigram baseline, PR #6)
+merged. Bigram to beat: 3.970 validation loss. Next: Milestone 5, the transformer, starting with
+task 14 (token and position embeddings).
 
 ## Maintaining this file
 
