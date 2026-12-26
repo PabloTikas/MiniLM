@@ -67,7 +67,7 @@ Pablo's choices:
 - Split: whole episodes, every 10th one goes to validation (206 train, 22 validation).
 - Format: NumPy `.npy`, `uint16`.
 
-### Milestone 4: bigram baseline
+### Milestone 4: bigram baseline (PR #6)
 
 The bigram trains on the CPU of the cloud VM (no GPU). The hardware for the transformer is
 still open (`CLAUDE.md`, "To fill together").
