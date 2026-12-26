@@ -12,20 +12,21 @@ PATTERN = re.compile(r"'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N
 
 
 # Helper functions
-def count_pairs_freq(ids, pairs=None):
+def count_pairs_freq(ids, pairs=None, weight=1):
     """Count frequency of adjacent ID pairs in a sequence.
     Args:
         ids (Sequence[int]): Sequence of integer token ids.
         pairs (collections.Counter, optional): Existing counter to accumulate
             into. If None, a new Counter is created. Passing one lets you tally
             many chunks into a single counter without crossing their boundaries.
+        weight (int, optional): How many times the sequence occurs in the corpus.
     Returns:
         collections.Counter: (pair -> frequency) mapping of adjacent ID pairs.
     """
 
     pairs = Counter() if pairs is None else pairs
     for a, b in zip(ids, ids[1:]):  # zip naturally yields nothing for len(ids) < 2
-        pairs[(a, b)] += 1
+        pairs[(a, b)] += weight
     return pairs
 
 
@@ -125,13 +126,19 @@ class Tokenizer:
         # List of lists: each list represents a byte-string encoded chunk converted to a list of
         # integer token IDs (with utf-8 encoding)
         # -> [[72, 101, 108, 108, 111], [32], [87, 111, 114, 108, 100], ...]
-        ids = [list(chunk.encode("utf-8")) for chunk in chunks]
+        # Identical chunks always merge the same way, so each distinct one is processed once and
+        # weighted by how often it occurs. Counter keeps first-appearance order, so ties between
+        # pairs are broken exactly as if every chunk were counted separately.
+        chunk_counts = Counter(chunks)
+        ids = [list(chunk.encode("utf-8")) for chunk in chunk_counts]
+        counts = list(chunk_counts.values())
         # Store the initial length of the byte-string for later comparison
-        initial_length = sum(len(chunk) for chunk in ids)
+        initial_length = sum(len(chunk) * n for chunk, n in zip(ids, counts))
         for _ in tqdm(range(num_merges), desc="[SYS] Training tokenizer"):
             pairs_freq = Counter()
-            for chunk in ids:  # Count pairs within each chunk only, never across boundaries
-                count_pairs_freq(chunk, pairs_freq)
+            # Count pairs within each chunk only, never across boundaries
+            for chunk, n in zip(ids, counts):
+                count_pairs_freq(chunk, pairs_freq, n)
             most_common_pair, count = pairs_freq.most_common(1)[0] if pairs_freq else (None, 0)
             if (not most_common_pair) or count < 2:
                 break
@@ -143,7 +150,7 @@ class Tokenizer:
         end_time = time.time()
         print(f"[SYS] Training completed in {end_time - start_time:.2f} seconds")
         # Total tokens across all chunks, not the number of chunks
-        final_length = sum(len(chunk) for chunk in ids)
+        final_length = sum(len(chunk) * n for chunk, n in zip(ids, counts))
         print(f"[SYS] Original byte-string length: {initial_length}.")
         print(f"[SYS] BPE tokenized byte-string length: {final_length}.")
         reduction = 100 * (initial_length - final_length) / initial_length
