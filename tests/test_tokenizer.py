@@ -3,7 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from src.tokenizer import PATTERN, Tokenizer, count_pairs_freq, get_tokens_mapping, merge_pair
+from src.tokenizer import (
+    PATTERN,
+    Tokenizer,
+    count_pairs_freq,
+    get_tokens_mapping,
+    merge_chunk,
+    merge_pair,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CORPUS_PATH = PROJECT_ROOT / "data" / "full_scripts.txt"
@@ -55,6 +62,23 @@ def test_merge_pair_handles_overlapping_pairs_left_to_right() -> None:
 
 def test_merge_pair_without_match_returns_same_ids() -> None:
     assert merge_pair([1, 2, 3], (3, 1), 99) == [1, 2, 3]
+
+
+def test_merge_chunk_applies_merges_in_learned_order() -> None:
+    # (2, 3) was learned first, so it wins over (1, 2) even though (1, 2) comes first in the chunk
+    merge_dict = {(2, 3): 256, (1, 2): 257, (1, 256): 258}
+    assert merge_chunk([1, 2, 3, 1, 2], merge_dict) == [258, 257]
+
+
+def test_encode_matches_applying_every_merge_in_order(trained_tokenizer: Tokenizer) -> None:
+    for line in FRIENDS_LINES:
+        expected = []
+        for chunk in PATTERN.findall(line):
+            ids = list(chunk.encode("utf-8"))
+            for pair, new_id in trained_tokenizer.merge_dict.items():
+                ids = merge_pair(ids, pair, new_id)
+            expected.extend(ids)
+        assert trained_tokenizer.encode(line) == expected
 
 
 # Tokenizer
