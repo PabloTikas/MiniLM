@@ -19,6 +19,9 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-26 | Task 12: bigram baseline (`python -m src.train`) | `cc246e9` |
+| 2026-12-26 | Record that optimizers come from `torch.optim` | `66c1515` |
+| 2026-12-26 | Task 11: the bigram trains on the cloud VM CPU | `375dc51` |
 | 2026-12-26 | Task 10: encode the corpus with a train/val split (`src/encode_corpus.py`) | `3981b14` |
 | 2026-12-26 | Task 8: encode by lowest-rank merge, each distinct chunk once (same output) | `695a343` |
 | 2026-12-26 | Retrain tokenizer on the fixed corpus | `7a1d7a0` |
@@ -53,7 +56,7 @@ Ordered by priority, grouped by milestone. Each numbered item is meant to be one
 Tasks 5 and 7 are done, see "Done". Pablo chose to fix the bugs first and move the cleanup
 (tasks 6, 8, 9) after the bigram baseline. Task numbers are kept stable.
 
-### Milestone 3: encoded dataset (cleaning merged in PR #4, encoding in PR #5)
+### Milestone 3: encoded dataset (PRs #4 and #5, merged)
 
 Done, see "Done". To regenerate the data (not committed), run `python -m src.clean_corpus` and
 then `python -m src.encode_corpus`, which writes `artifacts/train.npy` and `artifacts/val.npy`.
@@ -64,12 +67,23 @@ Pablo's choices:
 - Split: whole episodes, every 10th one goes to validation (206 train, 22 validation).
 - Format: NumPy `.npy`, `uint16`.
 
-### Milestone 4: bigram baseline
+### Milestone 4: bigram baseline (PR #6)
 
-11. Decide training hardware (last open question in `CLAUDE.md`, "To fill together").
-12. `feat`: bigram baseline model in PyTorch.
+The bigram trains on the CPU of the cloud VM (no GPU). The hardware for the transformer is
+still open (`CLAUDE.md`, "To fill together").
+
+Baseline results (validation loss, nats per token; uniform guessing is 8.006):
+
+| Bigram                                  | Train loss | Val loss |
+|-----------------------------------------|------------|----------|
+| Counts, add-0.02 smoothing              | 3.615      | 3.970    |
+| Gradient (AdamW, best step, 500 of 800) | 3.735      | 4.123    |
+
+The counting table is the better bigram. The smoothing value was picked on validation.
+
 13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
-    `CLAUDE.md`, once the baseline's validation loss is known.
+    `CLAUDE.md`. Pablo's call: decide after seeing the first transformer. The bigram to beat is
+    3.970 validation loss.
 
 ### Later: tokenizer cleanup (moved after the bigram, nothing here blocks training)
 

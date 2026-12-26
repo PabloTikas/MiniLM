@@ -65,6 +65,7 @@ Permanent choices. Change only with explicit agreement from Pablo.
   prediction). Built up in steps, starting from a bigram baseline.
 - Framework: PyTorch, using tensors and autograd only. Attention, layers and the training loop
   are written by hand: no `nn.Transformer`, no `nn.MultiheadAttention`, no Hugging Face.
+  Optimizers are the exception: they come from `torch.optim`.
 - Definition of done: a trained model generates coherent, recognizable Friends-style scenes,
   and its validation loss beats the bigram baseline by a clear margin.
 - Way of working: Pablo leads, Claude works as a colleague, not a teacher.
@@ -83,5 +84,5 @@ Permanent choices. Change only with explicit agreement from Pablo.
 
 Open questions to settle with Pablo, then move the answers to "Decisions" and delete them here.
 
-- Hardware the model is trained on (CPU, local GPU, cloud). Until decided, code stays
+- Hardware the transformer is trained on (CPU, local GPU, cloud). Until decided, code stays
   device-agnostic (the device is a parameter, never hardcoded).
