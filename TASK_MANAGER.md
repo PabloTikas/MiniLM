@@ -67,7 +67,7 @@ Pablo's choices:
 - Split: whole episodes, every 10th one goes to validation (206 train, 22 validation).
 - Format: NumPy `.npy`, `uint16`.
 
-### Milestone 4: bigram baseline (PR #6)
+### Milestone 4: bigram baseline (PR #6, merged)
 
 The bigram trains on the CPU of the cloud VM (no GPU). The hardware for the transformer is
 still open (`CLAUDE.md`, "To fill together").
@@ -81,9 +81,19 @@ Baseline results (validation loss, nats per token; uniform guessing is 8.006):
 
 The counting table is the better bigram. The smoothing value was picked on validation.
 
+### Milestone 5: transformer
+
+Built one piece per commit, in this order, measuring validation loss at each step against the
+bigram (3.970). The CPU of the cloud VM may not be enough for the later steps, so time each one
+and decide the training hardware from that.
+
+14. `feat`: token and position embeddings.
+15. `feat`: one head of causal self-attention.
+16. `feat`: multi-head attention.
+17. `feat`: feed-forward layer.
+18. `feat`: stacked blocks with residual connections and normalization.
 13. `docs`: set a numeric target for "beats the bigram baseline by a clear margin" in
-    `CLAUDE.md`. Pablo's call: decide after seeing the first transformer. The bigram to beat is
-    3.970 validation loss.
+    `CLAUDE.md`. Pablo's call: decide after seeing the first transformer.
 
 ### Later: tokenizer cleanup (moved after the bigram, nothing here blocks training)
 
