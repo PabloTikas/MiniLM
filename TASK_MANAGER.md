@@ -19,6 +19,8 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-26 | Task 14, part 2: learned position embeddings | `84d8859` |
+| 2026-12-26 | Task 14, part 1: token embeddings (`python -m src.train_transformer`) | `0f2278f` |
 | 2026-12-26 | Task 12: bigram baseline (`python -m src.train`) | `cc246e9` |
 | 2026-12-26 | Record that optimizers come from `torch.optim` | `66c1515` |
 | 2026-12-26 | Task 11: the bigram trains on the cloud VM CPU | `375dc51` |
@@ -81,14 +83,28 @@ Baseline results (validation loss, nats per token; uniform guessing is 8.006):
 
 The counting table is the better bigram. The smoothing value was picked on validation.
 
-### Milestone 5: transformer
+### Milestone 5: transformer (part 1, task 14: PR #8)
 
 Built one piece per commit, in this order, measuring validation loss at each step against the
 bigram (3.970). The CPU of the cloud VM may not be enough for the later steps, so time each one
 and decide the training hardware from that.
 
-14. `feat`: token and position embeddings.
-15. `feat`: one head of causal self-attention.
+Pablo's choices so far: 128-dimensional embeddings, an output layer with its own weights (try
+sharing them at task 18), learned positions, and a head size of 128 for task 15.
+
+Validation loss so far (seed 0, best step of 1,000):
+
+| Model                              | Train loss | Val loss |
+|------------------------------------|------------|----------|
+| Token embeddings                   | 3.781      | 3.936    |
+| Token + learned position embeddings | 3.796     | 3.949    |
+
+Positions cost about 0.012 on all three seeds tried, since nothing uses order yet. Fixed
+sinusoids scaled down to the size of the initial token vectors tied with no positions (600 steps,
+two seeds); raw ones were worse.
+
+15. `feat`: one head of causal self-attention. Then rerun no positions, learned and scaled-down
+    sinusoids, to settle the position embeddings.
 16. `feat`: multi-head attention.
 17. `feat`: feed-forward layer.
 18. `feat`: stacked blocks with residual connections and normalization.
