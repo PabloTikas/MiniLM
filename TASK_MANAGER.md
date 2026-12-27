@@ -10,8 +10,8 @@ every session (see the session protocol in `CLAUDE.md`).
   since a commit can't contain its own hash. Until then it reads `pending`.
 - When a task is finished, move it from "Next" to "Done".
 - "Next" is ordered by priority. Top item is the next thing to do.
-- "Next" is grouped into milestones. Each milestone ends in one PR into `master` (see
-  "Pull requests" in `CLAUDE.md`). Record the PR number next to the milestone when it opens.
+- "Next" is grouped into milestones. Each milestone goes into `master` in one PR, or
+  in one per part (see "Pull requests" in `CLAUDE.md`). Record the PR number next to the milestone when it opens.
 
 ## Done
 
@@ -19,6 +19,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
+| 2026-12-27 | Allow one PR per part of a milestone | `pending` |
 | 2026-12-26 | Task 14, part 2: learned position embeddings | `84d8859` |
 | 2026-12-26 | Task 14, part 1: token embeddings (`python -m src.train_transformer`) | `0f2278f` |
 | 2026-12-26 | Task 12: bigram baseline (`python -m src.train`) | `cc246e9` |
@@ -83,7 +84,7 @@ Baseline results (validation loss, nats per token; uniform guessing is 8.006):
 
 The counting table is the better bigram. The smoothing value was picked on validation.
 
-### Milestone 5: transformer (part 1, task 14: PR #8)
+### Milestone 5: transformer (part 1, task 14: PR #8, merged)
 
 Built one piece per commit, in this order, measuring validation loss at each step against the
 bigram (3.970). The CPU of the cloud VM may not be enough for the later steps, so time each one
