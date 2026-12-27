@@ -66,6 +66,7 @@ def train(
     val_data: torch.Tensor,
     device: str,
     max_steps: int = MAX_STEPS,
+    learning_rate: float = LEARNING_RATE,
 ) -> float:
     """Train with AdamW and leave the model with the weights of its best validation loss.
 
@@ -75,13 +76,14 @@ def train(
         val_data: Validation token IDs.
         device: Device the model is on.
         max_steps: Number of batches.
+        learning_rate: Step size of the optimizer.
 
     Returns:
         The best validation loss.
     """
     generator = torch.Generator().manual_seed(SEED)
     # No weight decay: it would pull the table away from the counting solution it is checked with
-    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=0.0)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=0.0)
     best_loss = float("inf")
     best_state = {}
     for step in range(1, max_steps + 1):
