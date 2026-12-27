@@ -15,8 +15,9 @@ each is for and when it changed. Updated at the end of every session.
 ## Last session
 
 **2026-12-27 (session 5):** Milestone 5 started. Task 14 done: token and learned position embeddings
-(PR #8), 3.949 validation loss against 3.970 for the bigram. Next: task 15, one causal
-self-attention head of size 128, then compare the position embeddings again.
+(PR #8, merged), 3.949 validation loss against 3.970 for the bigram. PRs may now cover part of a
+milestone. Next: task 15, one causal self-attention head of size 128, with and without a residual
+connection, then compare the position embeddings again.
 
 ## Maintaining this file
 

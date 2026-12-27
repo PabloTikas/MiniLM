@@ -11,7 +11,8 @@ every session (see the session protocol in `CLAUDE.md`).
 - When a task is finished, move it from "Next" to "Done".
 - "Next" is ordered by priority. Top item is the next thing to do.
 - "Next" is grouped into milestones. Each milestone goes into `master` in one PR, or
-  in one per part (see "Pull requests" in `CLAUDE.md`). Record the PR number next to the milestone when it opens.
+  in one per part (see "Pull requests" in `CLAUDE.md`). Record the PR number next to the
+  milestone when it opens.
 
 ## Done
 
@@ -19,7 +20,7 @@ Newest first.
 
 | Date       | Task                                                              | Commit    |
 |------------|-------------------------------------------------------------------|-----------|
-| 2026-12-27 | Allow one PR per part of a milestone | `pending` |
+| 2026-12-27 | Allow one PR per part of a milestone | `2f1733c` |
 | 2026-12-26 | Task 14, part 2: learned position embeddings | `84d8859` |
 | 2026-12-26 | Task 14, part 1: token embeddings (`python -m src.train_transformer`) | `0f2278f` |
 | 2026-12-26 | Task 12: bigram baseline (`python -m src.train`) | `cc246e9` |
@@ -104,8 +105,10 @@ Positions cost about 0.012 on all three seeds tried, since nothing uses order ye
 sinusoids scaled down to the size of the initial token vectors tied with no positions (600 steps,
 two seeds); raw ones were worse.
 
-15. `feat`: one head of causal self-attention. Then rerun no positions, learned and scaled-down
-    sinusoids, to settle the position embeddings.
+15. `feat`: one head of causal self-attention, size 128. Pablo has had the walkthrough of queries,
+    keys and values, so go straight to the code. Train it both ways: the head's output replacing
+    `x`, and added to it (`x + head(x)`, the residual connection planned for task 18). Then rerun
+    no positions, learned and scaled-down sinusoids, to settle the position embeddings.
 16. `feat`: multi-head attention.
 17. `feat`: feed-forward layer.
 18. `feat`: stacked blocks with residual connections and normalization.

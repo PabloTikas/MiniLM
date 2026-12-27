@@ -58,8 +58,9 @@ Permanent choices. Change only with explicit agreement from Pablo.
   linting, `pytest` for tests.
 - Git: Conventional Commits, one task per commit.
 - Pull requests: one PR per milestone (a group of related one-task commits), or per part of a
-  milestone, as long as it leaves `master` working. From the working branch into `master`. Merged with a merge commit, never
-  squash or rebase, so the commit hashes in `TASK_MANAGER.md` stay valid on `master`.
+  milestone, as long as it leaves `master` working. From the working branch into `master`. Merged
+  with a merge commit, never squash or rebase, so the commit hashes in `TASK_MANAGER.md` stay
+  valid on `master`.
   Milestones are defined in `TASK_MANAGER.md`.
 - Architecture: decoder-only transformer (GPT-style, causal self-attention, next-token
   prediction). Built up in steps, starting from a bigram baseline.
