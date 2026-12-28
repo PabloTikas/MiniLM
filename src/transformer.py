@@ -12,6 +12,44 @@ from torch import nn
 INIT_STD = 0.02
 
 
+class Head(nn.Module):
+    """One head of causal self-attention: each token averages the values of itself and its past."""
+
+    def __init__(self, n_embd: int, head_size: int) -> None:
+        """Create the query, key and value matrices with small random values.
+
+        Args:
+            n_embd: Length of each input vector.
+            head_size: Length of the query, key and value vectors, and of each output vector.
+        """
+        super().__init__()
+        self.query = nn.Parameter(torch.randn(n_embd, head_size) * INIT_STD)
+        self.key = nn.Parameter(torch.randn(n_embd, head_size) * INIT_STD)
+        self.value = nn.Parameter(torch.randn(n_embd, head_size) * INIT_STD)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Mix every token with the ones before it.
+
+        Args:
+            x: Token vectors of shape (batch, time, n_embd).
+
+        Returns:
+            Mixed values of shape (batch, time, head_size).
+        """
+        time = x.shape[1]
+        q = x @ self.query
+        k = x @ self.key
+        v = x @ self.value
+        # Row t scores every token s for token t. Without the division the spread of the scores
+        # grows with head_size, and softmax ends up picking a single token.
+        scores = q @ k.transpose(-2, -1) / k.shape[-1] ** 0.5
+        mask = torch.ones(time, time, dtype=torch.bool, device=x.device).triu(diagonal=1)
+        # Before softmax, not after: future scores must not count in the denominator either
+        scores = scores.masked_fill(mask, float("-inf"))
+        weights = torch.softmax(scores, dim=-1)
+        return weights @ v
+
+
 class Transformer(nn.Module):
     """Token plus position embeddings, followed by an output layer with its own weights."""
 
